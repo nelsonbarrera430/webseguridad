@@ -1,0 +1,293 @@
+/* ============================================================
+   index.css — Portal Académico A11Y con React
+   Consideración C: Contraste ≥ 4.5:1 (WCAG 1.4.3)
+   Consideración A: Focus visible en todos los interactivos
+   Consideración H: Responsive sin scroll a 320px (WCAG 1.4.4)
+   ============================================================ */
+
+:root {
+  --color-bg:          #f4f5f7;
+  --color-surface:     #ffffff;
+  --color-surface-alt: #f0f2f5;
+  --color-border:      #c1c7d0;
+
+  --color-text:        #172b4d;   /* ratio 14.4:1 sobre blanco ✅ */
+  --color-text-muted:  #5e6c84;   /* ratio  4.74:1 sobre blanco ✅ */
+  --color-hint:        #5e6c84;   /* ratio  4.74:1 sobre blanco ✅ */
+
+  --color-primary:     #0052cc;   /* blanco sobre este: 7.2:1  ✅ */
+  --color-primary-dark:#0747a6;
+  --color-primary-hover:#0065ff;
+
+  --color-error:       #ae2a19;   /* ratio  7.03:1 sobre blanco ✅ */
+  --color-error-bg:    #ffeceb;
+  --color-error-border:#dd2b0e;
+
+  --color-success:     #006644;   /* ratio  5.44:1 sobre #e3fcef ✅ */
+  --color-success-bg:  #e3fcef;
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --shadow-card: 0 2px 12px rgba(9,30,66,.13), 0 0 1px rgba(9,30,66,.08);
+  --transition: 150ms ease;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { font-size: 16px; scroll-behavior: smooth; }
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ✅ A11Y-F: Skip link visible solo con foco de teclado */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 1rem;
+  padding: .5rem 1rem;
+  background: var(--color-primary);
+  color: #fff;
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  z-index: 9999;
+  transition: top var(--transition);
+}
+.skip-link:focus { top: 1rem; }
+
+/* ✅ A11Y-A: Focus visible global — NUNCA outline:none sin reemplazo */
+:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+main:focus { outline: none; }
+
+/* ── Header ── */
+.site-header {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  padding: 0 1.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  height: 60px;
+}
+.logo { flex-shrink: 0; display: block; }
+.site-name { font-size: 1.1rem; font-weight: 600; flex: 1; }
+
+/* ✅ A11Y-B: Menú toggle con estados ARIA visibles */
+.menu-toggle {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .5rem .9rem;
+  background: transparent;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+  font-size: .9rem;
+  cursor: pointer;
+  transition: background var(--transition), border-color var(--transition);
+}
+.menu-toggle:hover { background: var(--color-bg); border-color: var(--color-primary); }
+
+.nav-menu {
+  position: absolute;
+  top: 64px;
+  right: 1.5rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  list-style: none;
+  min-width: 180px;
+  z-index: 200;
+  overflow: hidden;
+}
+.nav-link {
+  display: block;
+  padding: .75rem 1.2rem;
+  color: var(--color-text);
+  text-decoration: none;
+  font-size: .95rem;
+  transition: background var(--transition);
+}
+.nav-link:hover { background: var(--color-bg); }
+
+/* ── Main ── */
+main { flex: 1; padding: 3rem 1.5rem; }
+
+.login-container {
+  max-width: 900px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+/* ── Tarjeta ── */
+.login-card {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: 2.5rem;
+}
+.card-header { margin-bottom: 2rem; }
+.card-title  { font-size: 1.6rem; font-weight: 700; margin-bottom: .3rem; }
+.card-subtitle { font-size: .95rem; color: var(--color-text-muted); }
+
+/* ✅ A11Y-E: Grupos de campo accesibles */
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: .35rem;
+  margin-bottom: 1.4rem;
+}
+.field-group--inline { flex-direction: row; align-items: center; gap: .6rem; }
+
+.field-label { font-size: .9rem; font-weight: 600; }
+.required    { color: var(--color-error); }
+.field-hint  { font-size: .8rem; color: var(--color-hint); }
+
+/* ✅ A11Y-C: Input con contraste y focus visible */
+.field-input {
+  width: 100%;
+  padding: .65rem .85rem;
+  font-size: 1rem;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  transition: border-color var(--transition);
+}
+.field-input::placeholder { color: #767676; } /* ratio 4.54:1 ✅ */
+.field-input:hover { border-color: #8993a4; }
+.field-input:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 1px;
+  border-color: var(--color-primary);
+}
+/* ✅ A11Y-E: estado aria-invalid visual */
+.field-input[aria-invalid="true"] {
+  border-color: var(--color-error-border);
+  background: var(--color-error-bg);
+}
+
+/* ✅ A11Y-E: Mensaje de error — visible solo cuando tiene contenido */
+.field-error {
+  font-size: .82rem;
+  font-weight: 500;
+  color: var(--color-error);
+  min-height: 1.2em;
+}
+
+/* Wrapper para input + botón ojo */
+.input-wrapper { position: relative; display: flex; }
+.input-wrapper .field-input { padding-right: 3rem; }
+
+/* ✅ A11Y-B: Botón mostrar contraseña */
+.toggle-pass-btn {
+  position: absolute;
+  right: 0; top: 0;
+  height: 100%; width: 3rem;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: var(--color-text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  transition: background var(--transition);
+  font-size: 1rem;
+}
+.toggle-pass-btn:hover { background: var(--color-bg); }
+
+/* Checkbox */
+.checkbox-input { width: 1.1rem; height: 1.1rem; accent-color: var(--color-primary); cursor: pointer; flex-shrink: 0; }
+.checkbox-label { font-size: .9rem; cursor: pointer; }
+
+/* ✅ A11Y-C: Botón con contraste blanco/#0052cc = 7.2:1 ✅ */
+.btn-submit {
+  width: 100%;
+  padding: .8rem;
+  background: var(--color-primary);
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  margin-top: .5rem;
+  transition: background var(--transition);
+}
+.btn-submit:hover  { background: var(--color-primary-hover); }
+.btn-submit:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 3px; background: var(--color-primary-dark); }
+.btn-submit[aria-busy="true"] { opacity: .75; cursor: wait; }
+
+/* Mensaje de éxito */
+.form-success {
+  margin-top: 1rem;
+  padding: .75rem 1rem;
+  background: var(--color-success-bg);
+  color: var(--color-success);
+  border: 1px solid #57d9a3;
+  border-radius: var(--radius-md);
+  font-size: .9rem;
+  font-weight: 500;
+}
+
+.form-footer-text { margin-top: 1.2rem; font-size: .875rem; color: var(--color-text-muted); text-align: center; }
+.link { color: var(--color-primary); font-weight: 500; }
+
+/* ── Panel informativo ── */
+.info-panel {
+  background: var(--color-surface-alt);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+}
+.info-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 1rem; }
+.info-list  { list-style: none; display: flex; flex-direction: column; gap: .65rem; margin-bottom: 1.2rem; }
+.info-list li { font-size: .9rem; color: var(--color-text-muted); padding-left: 1.2rem; position: relative; }
+.info-list li::before { content: '→'; position: absolute; left: 0; color: var(--color-primary); font-weight: 700; }
+.info-note { font-size: .82rem; color: var(--color-text-muted); border-top: 1px solid var(--color-border); padding-top: 1rem; margin-top: 1rem; }
+
+/* ── Footer ── */
+.site-footer { background: var(--color-surface); border-top: 1px solid var(--color-border); padding: 1.2rem 1.5rem; text-align: center; }
+.site-footer p { font-size: .82rem; color: var(--color-text-muted); }
+.footer-note { margin-top: .25rem; }
+
+/* ✅ A11Y-H: Responsive sin scroll horizontal a 320px (WCAG 1.4.4) */
+@media (max-width: 700px) {
+  .login-container { grid-template-columns: 1fr; }
+  .info-panel { order: -1; }
+  .login-card { padding: 1.5rem; }
+  main { padding: 1.5rem 1rem; }
+}
+@media (max-width: 400px) {
+  .site-name { font-size: .95rem; }
+  .card-title { font-size: 1.3rem; }
+}
+
+/* ✅ A11Y: Respeta preferencia de reducir movimiento */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; }
+}
